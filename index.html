@@ -95,26 +95,44 @@
     .input-group {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 10px;
     }
 
-    input[type="text"] {
+    .id-boxes {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 2px solid rgba(217, 167, 74, 0.55);
-      background: rgba(253, 247, 236, 0.88);
-      color: var(--text-dark);
-      font-size: 1.05rem;
-      font-weight: 600;
-      text-align: center;
-      outline: none;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 167, 74, 0.25);
+    .digit-box {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 2px solid rgba(217, 167, 74, 0.55);
+      background: rgba(253, 247, 236, 0.92);
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      padding: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    .digit-box.fixed-digit {
+      background: rgba(217, 167, 74, 0.24);
+      border-color: rgba(217, 167, 74, 0.75);
+      color: var(--gold-light);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .digit-box.editable-digit:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(217, 167, 74, 0.3);
+      transform: translateY(-1px);
     }
 
     .btn {
@@ -312,9 +330,19 @@
 
     <!-- PARTICIPANT ID VIEW -->
     <div id="stepLogin">
-      <p class="subtitle">Enter your ID Number to generate and lock in your official CQA BINGO card.</p>
+      <p class="subtitle">Enter the last 5 digits of your Participant ID to generate and lock in your official CQA BINGO card.</p>
       <div class="input-group">
-        <input type="text" id="idInput" placeholder="Enter your ID Number (e.g., 80000000)" autocomplete="off" />
+        <div class="id-boxes" role="group" aria-label="Participant ID">
+          <input type="text" class="digit-box fixed-digit" value="8" readonly tabindex="-1" aria-label="Fixed digit 1: 8" />
+          <input type="text" class="digit-box fixed-digit" value="0" readonly tabindex="-1" aria-label="Fixed digit 2: 0" />
+          <input type="text" class="digit-box fixed-digit" value="0" readonly tabindex="-1" aria-label="Fixed digit 3: 0" />
+
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="digit-box editable-digit" data-index="0" autocomplete="off" aria-label="Digit 4" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="digit-box editable-digit" data-index="1" autocomplete="off" aria-label="Digit 5" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="digit-box editable-digit" data-index="2" autocomplete="off" aria-label="Digit 6" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="digit-box editable-digit" data-index="3" autocomplete="off" aria-label="Digit 7" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="digit-box editable-digit" data-index="4" autocomplete="off" aria-label="Digit 8" />
+        </div>
         <button class="btn btn-primary" id="btnValidate" onclick="handleValidate()">Enter Game</button>
       </div>
       <div id="loginError" class="error-msg"></div>
@@ -405,6 +433,7 @@
   <script>
     // Replace with your deployed Google Apps Script Web App URL ending in /exec
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzx_nY4l2O4mYw6mlXvUAqMc8_Oc2In9YOETwSVXBwNtoEfui9Y2KcJ8OiaQ-Ev-f0m6g/exec';
+    const FIXED_PREFIX = '800';
 
     let currentPlayer = { id: '', name: '', card: null, locked: false };
     let markedCells = new Set(['2-2']);
@@ -422,6 +451,70 @@
       <path d="M32 14 L22 7 L25 18 Z M32 14 L42 7 L39 18 Z" fill="#c62828"/>
       <circle cx="32" cy="14" r="4" fill="#d9a74a"/>
     </svg>`;
+
+    const editableBoxes = Array.from(document.querySelectorAll('.editable-digit'));
+
+    function initDigitBoxes() {
+      editableBoxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          const digitsOnly = box.value.replace(/\D/g, '');
+          if (digitsOnly.length > 1) {
+            fillDigitsFrom(idx, digitsOnly);
+            return;
+          }
+          box.value = digitsOnly;
+          if (digitsOnly && idx < editableBoxes.length - 1) {
+            editableBoxes[idx + 1].focus();
+          }
+        });
+
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace') {
+            if (!box.value && idx > 0) {
+              editableBoxes[idx - 1].value = '';
+              editableBoxes[idx - 1].focus();
+              e.preventDefault();
+            }
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            editableBoxes[idx - 1].focus();
+          } else if (e.key === 'ArrowRight' && idx < editableBoxes.length - 1) {
+            editableBoxes[idx + 1].focus();
+          } else if (e.key === 'Enter') {
+            handleValidate();
+          }
+        });
+
+        box.addEventListener('paste', (e) => {
+          const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+          const digits = text.replace(/\D/g, '');
+          if (!digits) return;
+          e.preventDefault();
+          const normalized = digits.startsWith(FIXED_PREFIX) && digits.length >= 8
+            ? digits.slice(3, 8)
+            : digits;
+          fillDigitsFrom(idx, normalized);
+        });
+      });
+    }
+
+    function fillDigitsFrom(startIdx, digitsStr) {
+      let cursor = startIdx;
+      for (const ch of digitsStr) {
+        if (cursor >= editableBoxes.length) break;
+        editableBoxes[cursor].value = ch;
+        cursor++;
+      }
+      const nextFocus = Math.min(cursor, editableBoxes.length - 1);
+      editableBoxes[nextFocus].focus();
+    }
+
+    function getEnteredSuffix() {
+      return editableBoxes.map((box) => box.value.replace(/\D/g, '')).join('');
+    }
+
+    function getFullParticipantId() {
+      return FIXED_PREFIX + getEnteredSuffix();
+    }
 
     function isStandaloneApp() {
       return window.matchMedia('(display-mode: standalone)').matches ||
@@ -526,6 +619,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initDigitBoxes();
       updateInstallButtonVisibility();
       const savedSession = safeReadStorage('cqa_bingo_active_player', null);
       if (savedSession && savedSession.id && Array.isArray(savedSession.card)) {
@@ -565,19 +659,18 @@
       }
     }
 
-    document.getElementById('idInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleValidate();
-    });
-
     async function handleValidate() {
       getAudioCtx();
-      const id = document.getElementById('idInput').value.trim();
+      const suffix = getEnteredSuffix();
+      const id = getFullParticipantId();
       const err = document.getElementById('loginError');
       const btn = document.getElementById('btnValidate');
       err.textContent = '';
 
-      if (!id) {
-        err.textContent = 'Please enter your ID number.';
+      if (suffix.length !== 5) {
+        err.textContent = 'Please enter all 5 remaining digits of your ID number.';
+        const firstEmpty = editableBoxes.find((b) => !b.value);
+        if (firstEmpty) firstEmpty.focus();
         return;
       }
 
