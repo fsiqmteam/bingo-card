@@ -39,6 +39,17 @@
       overflow-x: hidden;
       overscroll-behavior-y: none;
       position: relative;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.blackout-theme {
+      --cream: #f4f7ff;
+      --cream-soft: rgba(14, 18, 30, 0.86);
+      --gold: #00f0ff;
+      --gold-light: #ff2a85;
+      --text-dark: #f4f7ff;
+      background: #040406;
+      color: #f4f7ff;
     }
 
     #snowCanvas {
@@ -60,6 +71,13 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 25px rgba(243, 210, 133, 0.08);
       backdrop-filter: blur(4px);
       text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    body.blackout-theme .container {
+      background: rgba(8, 10, 18, 0.88);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.22), inset 0 0 24px rgba(255, 42, 133, 0.12);
     }
 
     .top-logo-wrap {
@@ -84,12 +102,21 @@
       margin-bottom: 10px;
     }
 
+    body.blackout-theme h1 {
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.7), 0 0 26px rgba(255, 42, 133, 0.45);
+    }
+
     .subtitle {
       font-size: 0.9rem;
       color: #e2ece6;
       margin-bottom: 18px;
       line-height: 1.4;
       text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+
+    body.blackout-theme .subtitle {
+      color: #b9c7e8;
     }
 
     .input-group {
@@ -112,13 +139,19 @@
       border-radius: 10px;
       border: 2px solid rgba(217, 167, 74, 0.55);
       background: rgba(253, 247, 236, 0.92);
-      color: var(--text-dark);
+      color: #2a1e17;
       font-size: 1.2rem;
       font-weight: 800;
       text-align: center;
       outline: none;
       padding: 0;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    body.blackout-theme .digit-box {
+      background: #0d1222;
+      color: #ffffff;
+      border-color: rgba(0, 240, 255, 0.65);
     }
 
     .digit-box.fixed-digit {
@@ -129,10 +162,21 @@
       user-select: none;
     }
 
+    body.blackout-theme .digit-box.fixed-digit {
+      background: rgba(255, 42, 133, 0.2);
+      border-color: #ff2a85;
+      color: #ff79b4;
+    }
+
     .digit-box.editable-digit:focus {
       border-color: var(--gold-light);
       box-shadow: 0 0 0 3px rgba(217, 167, 74, 0.3);
       transform: translateY(-1px);
+    }
+
+    body.blackout-theme .digit-box.editable-digit:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
     }
 
     .btn {
@@ -143,7 +187,7 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -155,16 +199,36 @@
       box-shadow: 0 6px 18px rgba(179, 38, 46, 0.4);
     }
 
+    body.blackout-theme .btn-primary {
+      background: linear-gradient(135deg, #ff2a85, #9c0d4d);
+      color: #ffffff;
+      border: 1px solid #ff79b4;
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.5);
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--text-dark);
+      color: #2a1e17;
       box-shadow: 0 6px 18px rgba(217, 167, 74, 0.35);
+    }
+
+    body.blackout-theme .btn-gold {
+      background: linear-gradient(135deg, #00f0ff, #0088ff);
+      color: #040711;
+      border: 1px solid #9efaff;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
     }
 
     .btn-secondary {
       background: rgba(253, 247, 236, 0.16);
       border: 1px solid rgba(253, 247, 236, 0.35);
       color: var(--cream);
+    }
+
+    body.blackout-theme .btn-secondary {
+      background: rgba(0, 240, 255, 0.09);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: #d8fcff;
     }
 
     .btn-row {
@@ -193,6 +257,11 @@
       align-items: center;
     }
 
+    body.blackout-theme .player-pill {
+      background: rgba(0, 240, 255, 0.07);
+      border-color: rgba(0, 240, 255, 0.6);
+    }
+
     .bingo-frame {
       background: rgba(253, 247, 236, 0.66);
       border: 4px solid var(--gold);
@@ -200,6 +269,13 @@
       padding: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(2px);
+      transition: all 0.25s ease;
+    }
+
+    body.blackout-theme .bingo-frame {
+      background: rgba(6, 8, 15, 0.72);
+      border: 3px solid #00f0ff;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
     }
 
     .bingo-headers, .bingo-grid {
@@ -221,10 +297,18 @@
       box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
     }
 
+    body.blackout-theme .bingo-letter {
+      background: rgba(255, 42, 133, 0.22);
+      color: #ff79b4;
+      border: 1.5px solid #ff2a85;
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.85);
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.28);
+    }
+
     .cell {
       aspect-ratio: 1 / 1;
       background: var(--cream-soft);
-      color: var(--text-dark);
+      color: #2a1e17;
       border: 1.5px solid rgba(222, 201, 164, 0.85);
       border-radius: 10px;
       display: flex;
@@ -234,6 +318,13 @@
       font-weight: 800;
       user-select: none;
       transition: all 0.15s ease;
+    }
+
+    body.blackout-theme .cell {
+      background: rgba(12, 16, 28, 0.78);
+      color: #e6f7ff;
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
     }
 
     .cell.playable { cursor: pointer; }
@@ -246,10 +337,24 @@
       transform: scale(0.95);
     }
 
+    body.blackout-theme .cell.marked {
+      background: linear-gradient(135deg, rgba(57, 255, 20, 0.34), rgba(0, 240, 255, 0.28));
+      color: #b8ffaa;
+      border-color: #39ff14;
+      text-shadow: 0 0 10px rgba(57, 255, 20, 0.95);
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.55), inset 0 0 8px rgba(57, 255, 20, 0.4);
+    }
+
     .cell.free {
       background: rgba(30, 86, 49, 0.88);
       border-color: var(--gold);
       padding: 4px;
+    }
+
+    body.blackout-theme .cell.free {
+      background: rgba(255, 42, 133, 0.16);
+      border-color: #ff2a85;
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.45);
     }
 
     .offline-pill {
@@ -261,6 +366,12 @@
       margin-top: 12px;
       font-size: 0.85rem;
       font-weight: 600;
+    }
+
+    body.blackout-theme .offline-pill {
+      background: rgba(57, 255, 20, 0.12);
+      border-color: #39ff14;
+      color: #8aff75;
     }
 
     .modal-backdrop {
@@ -286,6 +397,13 @@
       text-align: center;
       box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
+
+    body.blackout-theme .modal-card {
+      background: linear-gradient(160deg, #0b1020, #05070e);
+      border-color: #00f0ff;
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.35);
+    }
+
     .modal-card h2 {
       font-family: Georgia, serif;
       font-size: 1.55rem;
@@ -314,6 +432,12 @@
     .elim-card {
       background: linear-gradient(160deg, #681218, #2b0709);
       border: 3px solid var(--gold-light);
+    }
+
+    .blackout-win-card {
+      background: linear-gradient(160deg, #091c24, #1b0724);
+      border: 3px solid #39ff14;
+      box-shadow: 0 0 35px rgba(57, 255, 20, 0.45);
     }
 
     .hidden { display: none !important; }
@@ -383,6 +507,7 @@
         <p id="playStatusText" class="subtitle" style="margin: 12px 0 0;">Tap called numbers to mark them. Avoid completing a row, column, or diagonal!</p>
         <div class="offline-pill">Saved for offline use &#10003;</div>
         <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn btn-secondary" id="btnModeToggle" onclick="togglePlayerMode()">Mode: Reverse Bingo</button>
           <button class="btn btn-gold install-only-web" id="btnInstallLocked" onclick="openInstallModal()">Add App to Home Screen</button>
           <button class="btn btn-secondary" onclick="confirmClearMarks()">Clear Marks</button>
         </div>
@@ -430,6 +555,15 @@
     </div>
   </div>
 
+  <div id="blackoutModal" class="modal-backdrop">
+    <div class="modal-card blackout-win-card">
+      <div style="font-size:3rem;">&#9889;</div>
+      <h2 style="font-size:1.9rem; margin-top:8px; color:#8aff75;">BLACKOUT!</h2>
+      <p id="blackoutText">You covered all 25 spaces on your CQA BINGO card!</p>
+      <button class="btn btn-gold" onclick="dismissBlackoutModal()">View My Card</button>
+    </div>
+  </div>
+
   <script>
     // Replace with your deployed Google Apps Script Web App URL ending in /exec
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzx_nY4l2O4mYw6mlXvUAqMc8_Oc2In9YOETwSVXBwNtoEfui9Y2KcJ8OiaQ-Ev-f0m6g/exec';
@@ -437,7 +571,9 @@
 
     let currentPlayer = { id: '', name: '', card: null, locked: false };
     let markedCells = new Set(['2-2']);
+    let playMode = 'REVERSE'; // 'REVERSE' or 'BLACKOUT'
     let elimDismissed = false;
+    let blackoutDismissed = false;
     let confirmResolver = null;
     let deferredInstallPrompt = null;
     let audioCtx = null;
@@ -516,6 +652,23 @@
       return FIXED_PREFIX + getEnteredSuffix();
     }
 
+    function applyThemeForMode() {
+      const isBlackout = playMode === 'BLACKOUT';
+      document.body.classList.toggle('blackout-theme', isBlackout);
+      const btn = document.getElementById('btnModeToggle');
+      if (btn) {
+        btn.textContent = isBlackout ? 'Mode: Blackout (Neon)' : 'Mode: Reverse Bingo';
+      }
+    }
+
+    function togglePlayerMode() {
+      playMode = (playMode === 'REVERSE') ? 'BLACKOUT' : 'REVERSE';
+      elimDismissed = false;
+      blackoutDismissed = false;
+      applyThemeForMode();
+      renderCard();
+    }
+
     function isStandaloneApp() {
       return window.matchMedia('(display-mode: standalone)').matches ||
         window.matchMedia('(display-mode: fullscreen)').matches ||
@@ -577,6 +730,13 @@
       playTone(233.08, 'sawtooth', 0.35, 0.18, 0.32);
     }
 
+    function playBlackoutWinSound() {
+      playTone(523.25, 'triangle', 0.16, 0.22, 0);
+      playTone(659.25, 'triangle', 0.16, 0.22, 0.12);
+      playTone(783.99, 'triangle', 0.16, 0.22, 0.24);
+      playTone(1046.50, 'sine', 0.45, 0.24, 0.36);
+    }
+
     function safeReadStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -620,6 +780,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initDigitBoxes();
+      applyThemeForMode();
       updateInstallButtonVisibility();
       const savedSession = safeReadStorage('cqa_bingo_active_player', null);
       if (savedSession && savedSession.id && Array.isArray(savedSession.card)) {
@@ -768,7 +929,7 @@
       }
 
       if (currentPlayer.locked) {
-        evaluatePlayerElimination();
+        evaluatePlayerStatus();
       }
     }
 
@@ -776,6 +937,7 @@
       if (markedCells.has(key)) {
         markedCells.delete(key);
         elimDismissed = false;
+        blackoutDismissed = false;
         playUnmarkSound();
       } else {
         markedCells.add(key);
@@ -803,9 +965,36 @@
       return diag1Ok || diag2Ok;
     }
 
-    function evaluatePlayerElimination() {
-      const eliminated = checkLineCompleted();
+    function isFullCardMarked() {
+      return markedCells.size >= 25;
+    }
+
+    function evaluatePlayerStatus() {
       const statusEl = document.getElementById('playStatusText');
+
+      if (playMode === 'BLACKOUT') {
+        document.getElementById('elimModal').classList.remove('show');
+        const remainingToCover = Math.max(0, 25 - markedCells.size);
+
+        if (isFullCardMarked()) {
+          statusEl.textContent = 'BLACKOUT! All 25 spaces covered!';
+          statusEl.style.color = '#8aff75';
+          if (!blackoutDismissed) {
+            playBlackoutWinSound();
+            document.getElementById('blackoutText').innerHTML =
+              `You covered every space on your CQA BINGO card, <strong>${currentPlayer.name}</strong>!`;
+            document.getElementById('blackoutModal').classList.add('show');
+          }
+        } else {
+          statusEl.textContent = `Blackout mode: cover all numbers to win (${remainingToCover} left).`;
+          statusEl.style.color = '#00f0ff';
+          document.getElementById('blackoutModal').classList.remove('show');
+        }
+        return;
+      }
+
+      document.getElementById('blackoutModal').classList.remove('show');
+      const eliminated = checkLineCompleted();
       if (eliminated) {
         statusEl.textContent = 'Status: ELIMINATED (Completed a row, column, or diagonal)';
         statusEl.style.color = '#ffb3b3';
@@ -828,6 +1017,11 @@
     function dismissElimModal() {
       elimDismissed = true;
       document.getElementById('elimModal').classList.remove('show');
+    }
+
+    function dismissBlackoutModal() {
+      blackoutDismissed = true;
+      document.getElementById('blackoutModal').classList.remove('show');
     }
 
     async function confirmLockCard() {
@@ -896,6 +1090,7 @@
     function showLockedPlayableState() {
       document.getElementById('unlockedControls').classList.add('hidden');
       document.getElementById('lockedControls').classList.remove('hidden');
+      applyThemeForMode();
       updateInstallButtonVisibility();
       renderCard();
     }
@@ -909,6 +1104,7 @@
       if (!ok) return;
       markedCells = new Set(['2-2']);
       elimDismissed = false;
+      blackoutDismissed = false;
       saveMarksForPlayer(currentPlayer.id);
       playUnmarkSound();
       renderCard();
@@ -982,7 +1178,9 @@
       function draw() {
         if (!canvas.width || !canvas.height) resize();
         ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(255, 250, 240, 0.78)';
+        ctx.strokeStyle = document.body.classList.contains('blackout-theme')
+          ? 'rgba(0, 240, 255, 0.45)'
+          : 'rgba(255, 250, 240, 0.78)';
         ctx.lineWidth = 1.4;
         for (const f of flakes) {
           drawSnowflake(f.x, f.y, f.r, f.angle);
