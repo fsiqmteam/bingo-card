@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Bingo card</title>
+  <title>CQA BINGO</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Bingo card" />
-  <meta name="application-name" content="Bingo card" />
+  <meta name="apple-mobile-web-app-title" content="CQA BINGO" />
+  <meta name="application-name" content="CQA BINGO" />
   <meta name="theme-color" content="#0c2319" />
-  <link id="appIconLink" rel="icon" type="image/png" />
-  <link id="appleIconLink" rel="apple-touch-icon" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg-deep: #0c2319;
       --bg-pine: #163b2b;
       --cream: #fdf7ec;
-      --cream-soft: #f3e8d2;
+      --cream-soft: rgba(243, 232, 210, 0.78);
       --crimson: #b3262e;
       --crimson-dark: #871920;
       --gold: #d9a74a;
@@ -45,26 +45,43 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
     .container {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       width: 100%;
       max-width: 440px;
-      background: rgba(18, 46, 34, 0.9);
-      border: 2px solid rgba(217, 167, 74, 0.55);
+      background: rgba(18, 46, 34, 0.62);
+      border: 2px solid rgba(217, 167, 74, 0.6);
       border-radius: 22px;
       padding: 22px 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(243, 210, 133, 0.08);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 25px rgba(243, 210, 133, 0.08);
+      backdrop-filter: blur(4px);
       text-align: center;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(217, 167, 74, 0.18);
+      background: rgba(217, 167, 74, 0.2);
       border: 1px solid var(--gold);
       color: var(--gold-light);
       font-size: 0.75rem;
@@ -72,22 +89,22 @@
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
 
     h1 {
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.85rem;
       color: var(--cream);
-      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
       margin-bottom: 6px;
     }
 
     .subtitle {
       font-size: 0.9rem;
-      color: #d7e2db;
+      color: #e2ece6;
       margin-bottom: 18px;
       line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
     }
 
     .input-group {
@@ -101,8 +118,8 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 12px;
-      border: 2px solid rgba(217, 167, 74, 0.45);
-      background: rgba(253, 247, 236, 0.95);
+      border: 2px solid rgba(217, 167, 74, 0.55);
+      background: rgba(253, 247, 236, 0.88);
       color: var(--text-dark);
       font-size: 1.05rem;
       font-weight: 600;
@@ -142,7 +159,7 @@
     }
 
     .btn-secondary {
-      background: rgba(253, 247, 236, 0.14);
+      background: rgba(253, 247, 236, 0.16);
       border: 1px solid rgba(253, 247, 236, 0.35);
       color: var(--cream);
     }
@@ -162,8 +179,8 @@
     }
 
     .player-pill {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(217, 167, 74, 0.35);
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(217, 167, 74, 0.4);
       border-radius: 12px;
       padding: 8px 12px;
       margin-bottom: 12px;
@@ -174,11 +191,12 @@
     }
 
     .bingo-frame {
-      background: var(--cream);
+      background: rgba(253, 247, 236, 0.66);
       border: 4px solid var(--gold);
       border-radius: 16px;
       padding: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(2px);
     }
 
     .bingo-headers, .bingo-grid {
@@ -190,7 +208,7 @@
     .bingo-headers { margin-bottom: 6px; }
 
     .bingo-letter {
-      background: var(--crimson);
+      background: rgba(179, 38, 46, 0.92);
       color: var(--cream);
       font-family: Georgia, serif;
       font-size: 1.35rem;
@@ -204,7 +222,7 @@
       aspect-ratio: 1 / 1;
       background: var(--cream-soft);
       color: var(--text-dark);
-      border: 1.5px solid #dec9a4;
+      border: 1.5px solid rgba(222, 201, 164, 0.85);
       border-radius: 10px;
       display: flex;
       justify-content: center;
@@ -218,7 +236,7 @@
     .cell.playable { cursor: pointer; }
 
     .cell.marked {
-      background: linear-gradient(135deg, #c62828, #8e151c);
+      background: linear-gradient(135deg, rgba(198, 40, 40, 0.92), rgba(142, 21, 28, 0.92));
       color: #fff;
       border-color: var(--gold);
       box-shadow: inset 0 0 0 2px rgba(243, 210, 133, 0.7), 0 3px 10px rgba(179, 38, 46, 0.45);
@@ -226,13 +244,21 @@
     }
 
     .cell.free {
-      background: #1e5631;
+      background: rgba(20, 20, 20, 0.85);
       border-color: var(--gold);
-      padding: 4px;
+      padding: 3px;
+      overflow: hidden;
+    }
+
+    .free-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
     }
 
     .offline-pill {
-      background: rgba(142, 240, 176, 0.14);
+      background: rgba(142, 240, 176, 0.16);
       border: 1px solid rgba(142, 240, 176, 0.45);
       color: #b7f7cd;
       border-radius: 10px;
@@ -302,18 +328,25 @@
   <canvas id="snowCanvas"></canvas>
 
   <div class="container">
-    <div class="badge">Holiday Edition</div>
-    <h1>Reverse Bingo</h1>
+    <div class="logo-header">
+      <img src="./logo.jpg" alt="CQA Logo" class="brand-logo" />
+      <div class="badge">YEP EDITION</div>
+    </div>
+    <h1>CQA BINGO</h1>
 
+    <!-- REGISTRATION / LOGIN VIEW -->
     <div id="stepLogin">
-      <p class="subtitle">Enter your Participant ID to generate and lock in your official Christmas Bingo card.</p>
+      <p class="subtitle">Enter your Participant ID to generate and lock in your official CQA BINGO card.</p>
       <div class="input-group">
         <input type="text" id="idInput" placeholder="Enter your ID (e.g., 1001)" autocomplete="off" />
         <button class="btn btn-primary" id="btnValidate" onclick="handleValidate()">Enter Game</button>
+        <button class="btn btn-gold install-only-web" id="btnInstallLogin" onclick="openInstallModal()">Add App to Home Screen</button>
+        <button class="btn btn-secondary hidden" id="btnSwitchRegister" onclick="switchPlayer()">Switch ID</button>
       </div>
       <div id="loginError" class="error-msg"></div>
     </div>
 
+    <!-- CARD VIEW -->
     <div id="stepCard" class="hidden">
       <div class="player-pill">
         <span id="displayPlayerName" style="font-weight:700; color: var(--gold-light);"></span>
@@ -331,23 +364,26 @@
         <div id="bingoGrid" class="bingo-grid"></div>
       </div>
 
+      <!-- Unlocked / Registering Controls -->
       <div id="unlockedControls">
         <p class="subtitle" style="margin: 12px 0 0;">Shuffle as many times as you like. Once locked, your card is final!</p>
         <div class="btn-row">
           <button class="btn btn-secondary" onclick="shuffleCard()">Shuffle Card</button>
           <button class="btn btn-primary" id="btnLock" onclick="confirmLockCard()">Lock In Card</button>
         </div>
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-gold install-only-web" id="btnInstallUnlocked" onclick="openInstallModal()">Add App to Home Screen</button>
+          <button class="btn btn-secondary" onclick="switchPlayer()">Switch ID</button>
+        </div>
       </div>
 
+      <!-- Locked Playable Controls -->
       <div id="lockedControls" class="hidden">
-        <p id="playStatusText" class="subtitle" style="margin: 12px 0 0;">Tap called numbers to mark them. Avoid completing a row or column!</p>
+        <p id="playStatusText" class="subtitle" style="margin: 12px 0 0;">Tap called numbers to mark them. Avoid completing a row, column, or diagonal!</p>
         <div class="offline-pill">Saved for offline use &#10003;</div>
         <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
-          <button class="btn btn-gold" onclick="openInstallModal()">Add App to Home Screen</button>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn btn-secondary" onclick="confirmClearMarks()">Clear Marks</button>
-            <button class="btn btn-secondary" onclick="switchPlayer()">Switch ID</button>
-          </div>
+          <button class="btn btn-gold install-only-web" id="btnInstallLocked" onclick="openInstallModal()">Add App to Home Screen</button>
+          <button class="btn btn-secondary" onclick="confirmClearMarks()">Clear Marks</button>
         </div>
       </div>
 
@@ -369,13 +405,13 @@
 
   <div id="installModal" class="modal-backdrop">
     <div class="modal-card">
-      <h2>Add "Bingo card" App</h2>
+      <h2>Add "CQA BINGO" App</h2>
       <p>Save this card directly to your phone's home screen with its app icon:</p>
       <div class="install-steps">
         <strong>Android (Chrome):</strong><br>
         1. Tap the <strong>&#8942;</strong> menu at the top right.<br>
         2. Tap <strong>Add to Home screen</strong> (or <em>Install app</em>).<br>
-        3. Tap <strong>Add</strong> — the <em>Bingo card</em> icon will appear on your home screen!<br><br>
+        3. Tap <strong>Add</strong> — the <em>CQA BINGO</em> icon will appear on your home screen!<br><br>
         <strong>iPhone (Safari):</strong><br>
         1. Tap the <strong>Share</strong> icon at the bottom.<br>
         2. Scroll down and tap <strong>Add to Home Screen</strong>.
@@ -388,7 +424,7 @@
     <div class="modal-card elim-card">
       <div style="font-size:3rem;">&#10052;</div>
       <h2 style="font-size:1.95rem; margin-top:8px;">YOU ARE ELIMINATED!</h2>
-      <p id="elimText">You completed a row or column in Reverse Bingo.<br>Please be seated!</p>
+      <p id="elimText">You completed a row, column, or diagonal in CQA BINGO.<br>Please be seated!</p>
       <button class="btn btn-gold" onclick="dismissElimModal()">View My Card</button>
     </div>
   </div>
@@ -402,16 +438,68 @@
     let elimDismissed = false;
     let confirmResolver = null;
     let deferredInstallPrompt = null;
+    let audioCtx = null;
 
-    const WREATH_SVG = `<svg viewBox="0 0 64 64" width="84%" height="84%" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="32" cy="34" r="20" fill="none" stroke="#1e5631" stroke-width="9"/>
-      <circle cx="32" cy="34" r="20" fill="none" stroke="#2e7d32" stroke-width="5" stroke-dasharray="6 4"/>
-      <circle cx="20" cy="24" r="3" fill="#c62828"/><circle cx="44" cy="24" r="3" fill="#c62828"/>
-      <circle cx="16" cy="40" r="3" fill="#d9a74a"/><circle cx="48" cy="40" r="3" fill="#d9a74a"/>
-      <circle cx="32" cy="53" r="3" fill="#c62828"/>
-      <path d="M32 14 L22 7 L25 18 Z M32 14 L42 7 L39 18 Z" fill="#c62828"/>
-      <circle cx="32" cy="14" r="4" fill="#d9a74a"/>
-    </svg>`;
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function updateInstallButtonVisibility() {
+      const hideInstall = isStandaloneApp();
+      document.querySelectorAll('.install-only-web').forEach((el) => {
+        el.classList.toggle('hidden', hideInstall);
+      });
+    }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type, duration, gainVal = 0.18, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playMarkSound() {
+      playTone(659.25, 'triangle', 0.12, 0.16, 0);
+      playTone(880.00, 'sine', 0.16, 0.14, 0.05);
+    }
+
+    function playUnmarkSound() {
+      playTone(440.00, 'sine', 0.12, 0.14, 0);
+    }
+
+    function playLockSound() {
+      playTone(523.25, 'triangle', 0.14, 0.18, 0);
+      playTone(659.25, 'triangle', 0.14, 0.18, 0.09);
+      playTone(783.99, 'triangle', 0.24, 0.20, 0.18);
+    }
+
+    function playElimSound() {
+      playTone(392.00, 'sawtooth', 0.18, 0.16, 0);
+      playTone(311.13, 'sawtooth', 0.22, 0.16, 0.16);
+      playTone(233.08, 'sawtooth', 0.35, 0.18, 0.32);
+    }
 
     function safeReadStorage(key, fallback) {
       try {
@@ -428,37 +516,6 @@
       } catch (e) {}
     }
 
-    (function setupIconLinks() {
-      try {
-        const iconCanvas = document.createElement('canvas');
-        iconCanvas.width = 512;
-        iconCanvas.height = 512;
-        const c = iconCanvas.getContext('2d');
-        c.fillStyle = '#fdf7ec';
-        c.beginPath();
-        c.roundRect(0, 0, 512, 512, 110);
-        c.fill();
-        c.strokeStyle = '#d9a74a';
-        c.lineWidth = 22;
-        c.beginPath();
-        c.roundRect(26, 26, 460, 460, 88);
-        c.stroke();
-        c.strokeStyle = '#b3262e';
-        c.lineWidth = 18;
-        c.beginPath();
-        c.ellipse(256, 256, 175, 115, 0, 0, Math.PI * 2);
-        c.stroke();
-        c.fillStyle = '#b3262e';
-        c.font = '900 94px Georgia, serif';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillText('BINGO', 256, 262);
-        const url = iconCanvas.toDataURL('image/png');
-        document.getElementById('appIconLink').href = url;
-        document.getElementById('appleIconLink').href = url;
-      } catch (e) {}
-    })();
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -468,6 +525,12 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+      updateInstallButtonVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonVisibility();
     });
 
     async function apiPost(payload) {
@@ -480,7 +543,8 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedSession = safeReadStorage('rev_bingo_active_player', null);
+      updateInstallButtonVisibility();
+      const savedSession = safeReadStorage('cqa_bingo_active_player', null);
       if (savedSession && savedSession.id && Array.isArray(savedSession.card)) {
         restoreOfflineSession(savedSession);
       }
@@ -523,6 +587,7 @@
     });
 
     async function handleValidate() {
+      getAudioCtx();
       const id = document.getElementById('idInput').value.trim();
       const err = document.getElementById('loginError');
       const btn = document.getElementById('btnValidate');
@@ -561,6 +626,7 @@
           loadMarksForPlayer(res.id);
           showLockedPlayableState();
         } else {
+          showUnlockedState();
           shuffleCard();
         }
       } catch (e) {
@@ -607,12 +673,12 @@
       for (let r = 0; r < 5; r++) {
         for (let c = 0; c < 5; c++) {
           const key = r + '-' + c;
-          const val = currentPlayer.card[r][c];
+          const val = currentPlayer.card[r] ? currentPlayer.card[r][c] : '';
           const cell = document.createElement('div');
 
           if (val === 'FREE') {
             cell.className = 'cell free';
-            cell.innerHTML = WREATH_SVG;
+            cell.innerHTML = `<img src="./logo.jpg" alt="FREE" class="free-logo" />`;
           } else if (currentPlayer.locked) {
             cell.className = 'cell playable' + (markedCells.has(key) ? ' marked' : '');
             cell.textContent = val;
@@ -634,8 +700,10 @@
       if (markedCells.has(key)) {
         markedCells.delete(key);
         elimDismissed = false;
+        playUnmarkSound();
       } else {
         markedCells.add(key);
+        playMarkSound();
       }
       saveMarksForPlayer(currentPlayer.id);
       renderCard();
@@ -650,26 +718,33 @@
         }
         if (rowOk || colOk) return true;
       }
-      return false;
+
+      let diag1Ok = true, diag2Ok = true;
+      for (let i = 0; i < 5; i++) {
+        if (!markedCells.has(i + '-' + i)) diag1Ok = false;
+        if (!markedCells.has(i + '-' + (4 - i))) diag2Ok = false;
+      }
+      return diag1Ok || diag2Ok;
     }
 
     function evaluatePlayerElimination() {
       const eliminated = checkLineCompleted();
       const statusEl = document.getElementById('playStatusText');
       if (eliminated) {
-        statusEl.textContent = 'Status: ELIMINATED (Completed a row or column)';
+        statusEl.textContent = 'Status: ELIMINATED (Completed a row, column, or diagonal)';
         statusEl.style.color = '#ffb3b3';
         if (!elimDismissed) {
+          playElimSound();
           if ('vibrate' in navigator) {
             navigator.vibrate([300, 120, 300, 120, 500]);
           }
           document.getElementById('elimText').innerHTML =
-            `You completed a line in Reverse Bingo, <strong>${currentPlayer.name}</strong>.<br>Please be seated!`;
+            `You completed a line in CQA BINGO, <strong>${currentPlayer.name}</strong>.<br>Please be seated!`;
           document.getElementById('elimModal').classList.add('show');
         }
       } else {
-        statusEl.textContent = 'Tap called numbers to mark them. Avoid completing a row or column!';
-        statusEl.style.color = '#d7e2db';
+        statusEl.textContent = 'Tap called numbers to mark them. Avoid completing a row, column, or diagonal!';
+        statusEl.style.color = '#e2ece6';
         document.getElementById('elimModal').classList.remove('show');
       }
     }
@@ -680,6 +755,7 @@
     }
 
     async function confirmLockCard() {
+      getAudioCtx();
       const ok = await showGameConfirm(
         'Lock In Your Card?',
         'Once locked, these numbers are permanently registered to your ID for this game and cannot be changed.',
@@ -708,6 +784,7 @@
         markedCells = new Set(['2-2']);
         persistOfflineSession();
         saveMarksForPlayer(currentPlayer.id);
+        playLockSound();
         showLockedPlayableState();
       } catch (e) {
         btn.disabled = false;
@@ -717,7 +794,7 @@
     }
 
     function persistOfflineSession() {
-      safeWriteStorage('rev_bingo_active_player', {
+      safeWriteStorage('cqa_bingo_active_player', {
         id: currentPlayer.id,
         name: currentPlayer.name,
         card: currentPlayer.card
@@ -725,18 +802,25 @@
     }
 
     function loadMarksForPlayer(id) {
-      const saved = safeReadStorage('rev_bingo_marks_' + id, ['2-2']);
+      const saved = safeReadStorage('cqa_bingo_marks_' + id, ['2-2']);
       markedCells = new Set(Array.isArray(saved) ? saved : ['2-2']);
       markedCells.add('2-2');
     }
 
     function saveMarksForPlayer(id) {
-      safeWriteStorage('rev_bingo_marks_' + id, Array.from(markedCells));
+      safeWriteStorage('cqa_bingo_marks_' + id, Array.from(markedCells));
+    }
+
+    function showUnlockedState() {
+      document.getElementById('unlockedControls').classList.remove('hidden');
+      document.getElementById('lockedControls').classList.add('hidden');
+      updateInstallButtonVisibility();
     }
 
     function showLockedPlayableState() {
       document.getElementById('unlockedControls').classList.add('hidden');
       document.getElementById('lockedControls').classList.remove('hidden');
+      updateInstallButtonVisibility();
       renderCard();
     }
 
@@ -750,17 +834,19 @@
       markedCells = new Set(['2-2']);
       elimDismissed = false;
       saveMarksForPlayer(currentPlayer.id);
+      playUnmarkSound();
       renderCard();
     }
 
     function switchPlayer() {
       try {
-        localStorage.removeItem('rev_bingo_active_player');
+        localStorage.removeItem('cqa_bingo_active_player');
       } catch (e) {}
       location.reload();
     }
 
     async function openInstallModal() {
+      if (isStandaloneApp()) return;
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
@@ -820,8 +906,8 @@
       function draw() {
         if (!canvas.width || !canvas.height) resize();
         ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(255, 250, 240, 0.72)';
-        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = 'rgba(255, 250, 240, 0.78)';
+        ctx.lineWidth = 1.4;
         for (const f of flakes) {
           drawSnowflake(f.x, f.y, f.r, f.angle);
           f.y += f.s;
