@@ -559,7 +559,7 @@
     <div class="modal-card blackout-win-card">
       <div style="font-size:3rem;">&#9889;</div>
       <h2 style="font-size:1.9rem; margin-top:8px; color:#8aff75;">BLACKOUT!</h2>
-      <p id="blackoutText">You covered all 25 spaces on your CQA BINGO card!</p>
+      <p id="blackoutText">You covered all 25 spaces on your CQA BINGO card! Congratulations!</p>
       <button class="btn btn-gold" onclick="dismissBlackoutModal()">View My Card</button>
     </div>
   </div>
@@ -657,7 +657,7 @@
       document.body.classList.toggle('blackout-theme', isBlackout);
       const btn = document.getElementById('btnModeToggle');
       if (btn) {
-        btn.textContent = isBlackout ? 'Mode: Blackout (Neon)' : 'Mode: Reverse Bingo';
+        btn.textContent = isBlackout ? 'Mode: Blackout' : 'Mode: Reverse Bingo';
       }
     }
 
@@ -982,7 +982,7 @@
           if (!blackoutDismissed) {
             playBlackoutWinSound();
             document.getElementById('blackoutText').innerHTML =
-              `You covered every space on your CQA BINGO card, <strong>${currentPlayer.name}</strong>!`;
+              `You covered every space on your CQA BINGO card, <strong>${currentPlayer.name}</strong>! Congratulations!`;
             document.getElementById('blackoutModal').classList.add('show');
           }
         } else {
