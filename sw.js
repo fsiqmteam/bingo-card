@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bingo-card-v1';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'cqa-bingo-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './logo.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
